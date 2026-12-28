@@ -252,6 +252,22 @@ SPECIAL_KEY_MAP = {
     "numpad3": 0x63, "numpad4": 0x64, "numpad5": 0x65,
     "numpad6": 0x66, "numpad7": 0x67, "numpad8": 0x68,
     "numpad9": 0x69,
+    # Names Tk reports when a key is recorded in the GUI
+    "return":    0x0D,
+    "prior":     0x21,
+    "next":      0x22,
+    "caps_lock": 0x14,
+    "num_lock":  0x90,
+    "scroll_lock": 0x91,
+    "pause":     0x13,
+    "shift_l":   0xA0,
+    "shift_r":   0xA1,
+    "control_l": 0xA2,
+    "control_r": 0xA3,
+    "alt_l":     0xA4,
+    "alt_r":     0xA5,
+    "win_l":     0x5B,
+    "win_r":     0x5C,
 }
 
 
@@ -293,9 +309,11 @@ class KeyboardClicker:
     def start(self):
         if self.is_running:
             return
+        # Resolve first so an unknown key raises here, not silently in the thread
+        vk = self._resolve_vk()
         self._press_count = 0
         self._running.set()
-        self._thread = threading.Thread(target=self._loop, daemon=True)
+        self._thread = threading.Thread(target=self._loop, args=(vk,), daemon=True)
         self._thread.start()
 
     def stop(self):
@@ -320,8 +338,7 @@ class KeyboardClicker:
 
         _send_input(inp_down, inp_up)
 
-    def _loop(self):
-        vk = self._resolve_vk()
+    def _loop(self, vk: int):
         interval = self.config.interval_ms / 1000.0
         last_report = time.perf_counter()
         while self._running.is_set():

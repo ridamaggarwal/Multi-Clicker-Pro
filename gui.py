@@ -658,7 +658,9 @@ class AutoClickerApp(ctk.CTk):
         ctk.CTkLabel(dialog, text="The next key you press will be recorded", font=(FONT, 11), text_color=TEXT_2).pack()
 
         def on_key(event):
-            name = event.keysym
+            # Punctuation keysyms are words ("comma"), so prefer the typed character
+            typed = event.char.strip()
+            name = typed if len(typed) == 1 and typed.isprintable() else event.keysym
             self.kb_key_var.set(name)
             self._kb_key_badge.configure(text=name.upper()[:6])
             dialog.destroy()

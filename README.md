@@ -19,7 +19,7 @@ You can download the pre-compiled standalone executable from the `dist/` directo
 ### From Source
 1. Clone the repository:
    ```bash
-   git clone https://github.com/LikeSquid6984/Multi-Clicker-Pro.git
+   git clone https://github.com/ridamaggarwal/Multi-Clicker-Pro.git
    cd Multi-Clicker-Pro
    ```
 2. Install dependencies:
